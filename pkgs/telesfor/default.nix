@@ -11,22 +11,22 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "0256may0ja4jv6l3s6vgx6ipfn2k9l7apcnjz7k3d4dczpkzq927";
-    aarch64-linux = "1b6kyj4fvwl8gza39rpxb1cg53kwwz44mgjymvvi60nkchmaqxmj";
-    x86_64-darwin = "1hjyn0f257ji1sxhbq9kfy4wl7k3ax4rvwzavwv4qd2m0plj5l28";
-    aarch64-darwin = "0m334hzyd2zc1rrh2xb7j222rpcwm76fad02f7252gzk0qllnigp";
+    x86_64-linux = "1ylbp0083104nx6r6hcs7cqr24zy510fv22mn8jkiy9v2wmxjl9r";
+    aarch64-linux = "0ln103p0r2k33579i30bsf90y1r9xf5ss0azv9vx4vwk7wmvigsw";
+    x86_64-darwin = "1gsvrzpma93j041z3ilf11699r5k7zmnbcfjbg85rwlmfkcac7km";
+    aarch64-darwin = "0hvsz0lgny1s5dlwgbqmyjpgqkml4ivprrhyrha9yg3l2n5vj8yy";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/combor/telesfor/releases/download/v0.3.9/telesfor_0.3.9_linux_amd64.tar.gz";
-    aarch64-linux = "https://github.com/combor/telesfor/releases/download/v0.3.9/telesfor_0.3.9_linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/combor/telesfor/releases/download/v0.3.9/telesfor_0.3.9_darwin_amd64.tar.gz";
-    aarch64-darwin = "https://github.com/combor/telesfor/releases/download/v0.3.9/telesfor_0.3.9_darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/combor/telesfor/releases/download/v0.3.10/telesfor_0.3.10_linux_amd64.tar.gz";
+    aarch64-linux = "https://github.com/combor/telesfor/releases/download/v0.3.10/telesfor_0.3.10_linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/combor/telesfor/releases/download/v0.3.10/telesfor_0.3.10_darwin_amd64.tar.gz";
+    aarch64-darwin = "https://github.com/combor/telesfor/releases/download/v0.3.10/telesfor_0.3.10_darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "telesfor";
-  version = "0.3.9";
+  version = "0.3.10";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
