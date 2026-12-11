@@ -9,22 +9,22 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "13pq66hwsf56b1lxp325y0578ghbv0fypdpw1b60cv0giw07pmcc";
-    aarch64-linux = "0qxj7jhkgk7wfvrjivk6yjrmhrg8370qj0h86v13swjiiy0qg0yw";
-    x86_64-darwin = "1d3nyl5i87cjlf9wk1qfn5n35j5hgwkcps6zfb2lp1y5vd6qsn3l";
-    aarch64-darwin = "1bg46dsl239g35l4bs2jsa81crcgjpwza9w6rnwym9y1n1mjxv4a";
+    x86_64-linux = "1p7jrwjj9zlpbyapkxib7c8qhx0ic8n51iy73qxps46kr81zyijf";
+    aarch64-linux = "1hn59lgp764nhpmisdrgy5mbzrg57498lp4wa87rn86aq8qci498";
+    x86_64-darwin = "0yl0ms4bcrm3a3vf9hacx4zk8mhrnk4pdm9gdgvw5kv7wi496m9y";
+    aarch64-darwin = "1m5yfyrl4d4g3d6lnp2sgrdh3i25y9l4gzr8glfg0b4mxwmbvyzl";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/combor/baryon-mcp/releases/download/v0.7.4/baryon-mcp_0.7.4_linux_amd64.tar.gz";
-    aarch64-linux = "https://github.com/combor/baryon-mcp/releases/download/v0.7.4/baryon-mcp_0.7.4_linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/combor/baryon-mcp/releases/download/v0.7.4/baryon-mcp_0.7.4_darwin_amd64.tar.gz";
-    aarch64-darwin = "https://github.com/combor/baryon-mcp/releases/download/v0.7.4/baryon-mcp_0.7.4_darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/combor/baryon-mcp/releases/download/v0.7.5/baryon-mcp_0.7.5_linux_amd64.tar.gz";
+    aarch64-linux = "https://github.com/combor/baryon-mcp/releases/download/v0.7.5/baryon-mcp_0.7.5_linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/combor/baryon-mcp/releases/download/v0.7.5/baryon-mcp_0.7.5_darwin_amd64.tar.gz";
+    aarch64-darwin = "https://github.com/combor/baryon-mcp/releases/download/v0.7.5/baryon-mcp_0.7.5_darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "baryon-mcp";
-  version = "0.7.4";
+  version = "0.7.5";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
