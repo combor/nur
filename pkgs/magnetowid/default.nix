@@ -11,22 +11,22 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "087mkqqp89vgwlsqvr58l6gffm85nqwv8rkfj23salkgqqbqjmjf";
-    aarch64-linux = "1a1abhj9cdi2bqw3ng47rzik8yb6vja3yw0gx69x2csw4mpm8r23";
-    x86_64-darwin = "1hl2ax0hrqy8plr14iv1657avw36s2r78bb77yhwlp2zcb96rr2s";
-    aarch64-darwin = "0ygkbsppghw1yc7zrhqbi763fh1apv6lscb6fhqmypyasa22hmb3";
+    x86_64-linux = "0wjdkmsy60jdn2q2g86qzzyg7lj92g8qw5n9dmpgw640yk153x8p";
+    aarch64-linux = "0giy7pz2hp323mkyf49vc9lp7ldl6a6l677vnqkvkd9pw3qxz2wv";
+    x86_64-darwin = "1318wh186j1acd9vh8fg0x3ic75bvxfb2pd3vi5jkmyraahbar5n";
+    aarch64-darwin = "060d7zxpq4wdscw1hhdsvzk68rda0ciyysg7zzf5d4dxfwd7vdk0";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/combor/magnetowid/releases/download/v0.4.6/magnetowid_0.4.6_linux_amd64.tar.gz";
-    aarch64-linux = "https://github.com/combor/magnetowid/releases/download/v0.4.6/magnetowid_0.4.6_linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/combor/magnetowid/releases/download/v0.4.6/magnetowid_0.4.6_darwin_amd64.tar.gz";
-    aarch64-darwin = "https://github.com/combor/magnetowid/releases/download/v0.4.6/magnetowid_0.4.6_darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/combor/magnetowid/releases/download/v0.4.7/magnetowid_0.4.7_linux_amd64.tar.gz";
+    aarch64-linux = "https://github.com/combor/magnetowid/releases/download/v0.4.7/magnetowid_0.4.7_linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/combor/magnetowid/releases/download/v0.4.7/magnetowid_0.4.7_darwin_amd64.tar.gz";
+    aarch64-darwin = "https://github.com/combor/magnetowid/releases/download/v0.4.7/magnetowid_0.4.7_darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "magnetowid";
-  version = "0.4.6";
+  version = "0.4.7";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
