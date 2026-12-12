@@ -11,24 +11,24 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "17fyvflzvwf89hb4qgcb1wl3bdgfdhfbqm82xmpalmsn3d23q501";
-    armv7l-linux = "1sqh7zy8cbc51alx9da5234qimp3dp61arlbl61f8j5k1a6dc38g";
-    aarch64-linux = "1a9rwmx2kax5mjwhf7pphcnpa56rsbw7kiwd8w0hfvhq2m68d7xc";
-    x86_64-darwin = "0y2pz6pby5j3ncf40qn0as3cfvr1di4ac0nw9d3qjy904n9m4wjw";
-    aarch64-darwin = "1kada3q65a4czn232arnpc3z97j5yjanf3s5ngdgnijfalir5bvw";
+    x86_64-linux = "0gigngz9ry50gh34wmwa7x22n9a17bnqlxmdv4v7s4ywwp741w9r";
+    armv7l-linux = "17clkz6qln7yrsfn4dlcvylmblvphl35kq2rwa6wha45jyxhlaqc";
+    aarch64-linux = "0r1vhk5dmx5yslf5q4cx0gvd4s6lgmm7i5pssvmq6m36kf1p687i";
+    x86_64-darwin = "032g2f5556yrabk7x31i403gp3glxnhahjbl3rca8migngl9ycf1";
+    aarch64-darwin = "134xr6cq854pzqpda6vzhc1236zbpq1rl0hjgyssxw3gzixhhsqw";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/combor/telesfor/releases/download/v0.3.11/telesfor_0.3.11_linux_amd64.tar.gz";
-    armv7l-linux = "https://github.com/combor/telesfor/releases/download/v0.3.11/telesfor_0.3.11_linux_armv7.tar.gz";
-    aarch64-linux = "https://github.com/combor/telesfor/releases/download/v0.3.11/telesfor_0.3.11_linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/combor/telesfor/releases/download/v0.3.11/telesfor_0.3.11_darwin_amd64.tar.gz";
-    aarch64-darwin = "https://github.com/combor/telesfor/releases/download/v0.3.11/telesfor_0.3.11_darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/combor/telesfor/releases/download/v0.3.12/telesfor_0.3.12_linux_amd64.tar.gz";
+    armv7l-linux = "https://github.com/combor/telesfor/releases/download/v0.3.12/telesfor_0.3.12_linux_armv7.tar.gz";
+    aarch64-linux = "https://github.com/combor/telesfor/releases/download/v0.3.12/telesfor_0.3.12_linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/combor/telesfor/releases/download/v0.3.12/telesfor_0.3.12_darwin_amd64.tar.gz";
+    aarch64-darwin = "https://github.com/combor/telesfor/releases/download/v0.3.12/telesfor_0.3.12_darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "telesfor";
-  version = "0.3.11";
+  version = "0.3.12";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
