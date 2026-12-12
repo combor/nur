@@ -11,22 +11,24 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "1ylbp0083104nx6r6hcs7cqr24zy510fv22mn8jkiy9v2wmxjl9r";
-    aarch64-linux = "0ln103p0r2k33579i30bsf90y1r9xf5ss0azv9vx4vwk7wmvigsw";
-    x86_64-darwin = "1gsvrzpma93j041z3ilf11699r5k7zmnbcfjbg85rwlmfkcac7km";
-    aarch64-darwin = "0hvsz0lgny1s5dlwgbqmyjpgqkml4ivprrhyrha9yg3l2n5vj8yy";
+    x86_64-linux = "17fyvflzvwf89hb4qgcb1wl3bdgfdhfbqm82xmpalmsn3d23q501";
+    armv7l-linux = "1sqh7zy8cbc51alx9da5234qimp3dp61arlbl61f8j5k1a6dc38g";
+    aarch64-linux = "1a9rwmx2kax5mjwhf7pphcnpa56rsbw7kiwd8w0hfvhq2m68d7xc";
+    x86_64-darwin = "0y2pz6pby5j3ncf40qn0as3cfvr1di4ac0nw9d3qjy904n9m4wjw";
+    aarch64-darwin = "1kada3q65a4czn232arnpc3z97j5yjanf3s5ngdgnijfalir5bvw";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/combor/telesfor/releases/download/v0.3.10/telesfor_0.3.10_linux_amd64.tar.gz";
-    aarch64-linux = "https://github.com/combor/telesfor/releases/download/v0.3.10/telesfor_0.3.10_linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/combor/telesfor/releases/download/v0.3.10/telesfor_0.3.10_darwin_amd64.tar.gz";
-    aarch64-darwin = "https://github.com/combor/telesfor/releases/download/v0.3.10/telesfor_0.3.10_darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/combor/telesfor/releases/download/v0.3.11/telesfor_0.3.11_linux_amd64.tar.gz";
+    armv7l-linux = "https://github.com/combor/telesfor/releases/download/v0.3.11/telesfor_0.3.11_linux_armv7.tar.gz";
+    aarch64-linux = "https://github.com/combor/telesfor/releases/download/v0.3.11/telesfor_0.3.11_linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/combor/telesfor/releases/download/v0.3.11/telesfor_0.3.11_darwin_amd64.tar.gz";
+    aarch64-darwin = "https://github.com/combor/telesfor/releases/download/v0.3.11/telesfor_0.3.11_darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "telesfor";
-  version = "0.3.10";
+  version = "0.3.11";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
@@ -56,6 +58,7 @@ stdenvNoCC.mkDerivation {
     platforms = [
       "aarch64-darwin"
       "aarch64-linux"
+      "armv7l-linux"
       "x86_64-darwin"
       "x86_64-linux"
     ];
